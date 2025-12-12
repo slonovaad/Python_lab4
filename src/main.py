@@ -1,20 +1,31 @@
-from src.power import power_function
-from src.constants import SAMPLE_CONSTANT
+from src.classes.library import Library
+from src.classes.event_arguments_creator import EventArgumentsCreator
+from src.classes.book import Book
+from src.run_simulation import run_simulation
+from src.constants.messages_constants import SEPARATOR, ENTER_MESSAGE
 
 
 def main() -> None:
     """
-    Обязательнная составляющая программ, которые сдаются. Является точкой входа в приложение
+    Точка входа в приложение
     :return: Данная функция ничего не возвращает
     """
 
-    target, degree = map(int, input("Введите два числа разделенные пробелом: ").split(" "))
+    library = Library()
+    for _ in range(10):
+        library.add_book(Book.create_random_book())
+    event_arguments_creator = EventArgumentsCreator(library)
+    print(ENTER_MESSAGE)
+    try:
+        while (input_str := input()) != "exit":
+            try:
+                run_simulation(library, event_arguments_creator, *list(map(int, input_str.split())))
+            except (ValueError, TypeError) as e:
+                print(e)
+                print(SEPARATOR)
+    except KeyboardInterrupt:
+        pass
 
-    result = power_function(target=target, power=degree)
-
-    print(result)
-
-    print(SAMPLE_CONSTANT)
 
 if __name__ == "__main__":
     main()

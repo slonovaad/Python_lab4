@@ -6,3 +6,9 @@ requires-python = ">=3.12"
 dependencies = [
     "pytest>=8.4.2",
 ]
+
+[tool.mypy]
+
+[[tool.mypy.overrides]]
+module = ["src.run_simulation", "src.classes.event_arguments_creator"]
+disable_error_code = ["return-value"]
