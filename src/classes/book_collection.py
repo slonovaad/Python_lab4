@@ -17,8 +17,8 @@ class BookCollection(UserList):
 
     def __str__(self):
         result = ""
-        for index, item in enumerate(self.data):
-            result += f"{index + 1}) {item}\n"
+        for i in range(len(self.data) - 1):
+            result += f"{i + 1}) {self.data[i]}\n"
         return result[:-1]
 
     def counts_decrement(self, book: Book) -> None:

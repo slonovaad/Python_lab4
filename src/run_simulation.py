@@ -24,7 +24,7 @@ def run_simulation(library: Library, events_arguments_creator: EventArgumentsCre
     :return: Данная функция ничего не возвращает"""
     event, args, printing_args = create_event_and_args(events_arguments_creator)
     for _ in range(steps):
-        if seed is None:
+        if seed is not None:
             event, args, printing_args = create_event_and_args(events_arguments_creator)
         print(f"Event: {event.__name__}")
         print(f"Arguments: {printing_args}")

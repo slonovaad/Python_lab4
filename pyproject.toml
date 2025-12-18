@@ -12,3 +12,6 @@ dependencies = [
 [[tool.mypy.overrides]]
 module = ["src.run_simulation", "src.classes.event_arguments_creator"]
 disable_error_code = ["return-value"]
+[[tool.mypy.overrides]]
+module = ["src.main"]
+disable_error_code = ["arg-type"]

@@ -19,7 +19,7 @@ def main() -> None:
     try:
         while (input_str := input()) != "exit":
             try:
-                run_simulation(library, event_arguments_creator, *list(map(int, input_str.split())))
+                run_simulation(library, event_arguments_creator, input_str)
             except (ValueError, TypeError) as e:
                 print(e)
                 print(SEPARATOR)

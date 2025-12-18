@@ -43,4 +43,4 @@ class Book:
         year = randint(BOOK_MIN_YEAR, BOOK_MAX_YEAR)
         genre = choice(BOOK_GENRES)
         isbn = f"978-5-{randint(0, 99999):05}-{randint(0, 999):03}-{randint(0, 9)}"
-        return Book(title, author, year, genre, isbn)
+        return Book(author, title, year, genre, isbn)

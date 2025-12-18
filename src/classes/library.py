@@ -87,7 +87,7 @@ class Library:
         :param position: Порядковый номер изменяемой книги
         :param value_type: Изменяемый атрибут (название/автор/жанр/год)
         :param value: Новое значение"""
-        if position > len(self) or position < 1:
+        if position < len(self) or position < 1:
             raise IndexError(NOT_FOUND_MESSAGE)
         position -= 1
         old_book = self.books[position]
